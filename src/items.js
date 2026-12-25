@@ -1,10 +1,13 @@
 // Must match the choices the backend accepts (app/main.py in the backend repo).
 export const SECTIONS = [
-  'Dry groceries',
+  'Rice and flours',
+  'Dals and pulses',
+  'Spices',
   'Oils and liquids',
+  'Dry groceries',
   'Produce',
-  'Meat and fish',
   'Dairy and eggs',
+  'Meat and fish',
 ]
 export const UNITS = ['kg', 'g', 'L', 'ml', 'pieces']
 
@@ -15,6 +18,13 @@ export function filterItems(items, section, search) {
       (!section || item.section === section) &&
       item.name.toLowerCase().includes(text),
   )
+}
+
+// "Old" is what was at home before the latest purchase.
+// Rounded because 0.3 - 0.1 is not exactly 0.2 in JavaScript.
+export function stock(quantity, added) {
+  const round = (number) => Number(number.toFixed(3))
+  return { old: round(quantity - added), added: round(added), total: round(quantity) }
 }
 
 export async function request(path, method = 'GET', body) {
@@ -35,7 +45,7 @@ export async function request(path, method = 'GET', body) {
       typeof data?.detail === 'string'
         ? data.detail
         : response.status === 422
-          ? 'Please check the name, section and unit.'
+          ? 'Please check the name, section, quantity and unit.'
           : `Something went wrong on the server (${response.status}).`,
     )
   }
