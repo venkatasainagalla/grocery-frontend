@@ -22,6 +22,12 @@ test('section and search work together', () => {
   expect(filterItems(items, 'Oils and liquids', 'basmati')).toEqual([])
 })
 
+test('running low shows only items with little left', () => {
+  const low = { ...rice, quantity: 0.5 }
+  const plenty = { ...oil, quantity: 5 }
+  expect(filterItems([low, plenty], '', '', true)).toEqual([low])
+})
+
 test('stock splits the total into old and new', () => {
   expect(stock(15, 10)).toEqual({ old: 5, added: 10, total: 15 })
   expect(stock(0.3, 0.1)).toEqual({ old: 0.2, added: 0.1, total: 0.3 })

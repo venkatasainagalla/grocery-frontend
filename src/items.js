@@ -11,11 +11,15 @@ export const SECTIONS = [
 ]
 export const UNITS = ['kg', 'g', 'L', 'ml', 'pieces']
 
-export function filterItems(items, section, search) {
+// At or below this amount, in the item's own unit, an item is running low.
+export const LOW = 1
+
+export function filterItems(items, section, search, lowOnly = false) {
   const text = search.trim().toLowerCase()
   return items.filter(
     (item) =>
       (!section || item.section === section) &&
+      (!lowOnly || (item.quantity && item.quantity <= LOW)) &&
       item.name.toLowerCase().includes(text),
   )
 }

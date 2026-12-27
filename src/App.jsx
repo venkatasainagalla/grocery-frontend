@@ -48,6 +48,7 @@ export default function App() {
   const [form, setForm] = useState(EMPTY)
   const [section, setSection] = useState('')
   const [search, setSearch] = useState('')
+  const [lowOnly, setLowOnly] = useState(false)
   const [error, setError] = useState('')
   const [deleting, setDeleting] = useState(null)
   const nameInput = useRef(null)
@@ -124,7 +125,7 @@ export default function App() {
   )
   const unit = existing ? existing.unit : form.unit
 
-  const shown = filterItems(items ?? [], section, search)
+  const shown = filterItems(items ?? [], section, search, lowOnly)
   const tabs = SECTIONS.filter(
     (name) => name === section || items?.some((item) => item.section === name),
   )
@@ -246,6 +247,10 @@ export default function App() {
                 {items && <span className="count">{filterItems(items, name, '').length}</span>}
               </button>
             ))}
+            <button aria-pressed={lowOnly} onClick={() => setLowOnly(!lowOnly)}>
+              {lowOnly && <span className="thumb" />}
+              <span>Running low</span>
+            </button>
           </motion.div>
 
           {items === null && !error && (
@@ -269,7 +274,7 @@ export default function App() {
           {items?.length > 0 && shown.length === 0 && (
             <div className="empty">
               <h2>No items match</h2>
-              <button className="quiet" onClick={() => { setSearch(''); setSection('') }}>Show all items</button>
+              <button className="quiet" onClick={() => { setSearch(''); setSection(''); setLowOnly(false) }}>Show all items</button>
             </div>
           )}
 
