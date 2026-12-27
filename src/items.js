@@ -12,11 +12,12 @@ export const SECTIONS = [
 export const UNITS = ['kg', 'g', 'L', 'ml', 'pieces']
 
 export function filterItems(items, section, search) {
-  const text = search.trim().toLowerCase()
+  const text = search.toLowerCase()
   return items.filter(
     (item) =>
       (!section || item.section === section) &&
-      item.name.toLowerCase().includes(text),
+      item.name.toLowerCase().includes(text) ||
+      item.section.toLowerCase().includes(text),
   )
 }
 
